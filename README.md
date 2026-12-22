@@ -38,8 +38,9 @@ pip install cryptography
 3. Zmień domyślne hasło w pliku serwer.py:
 Znajdź linijkę const HASLO_DOSTEPU = "1234"; i ustaw własny kod dostępu.
 
-4. Uruchom serwer:bash
-python serwer.py
+4. Uruchom serwer:
+	```bash
+	python serwer.py
 
 W konsoli pojawią się dwa adresy:
 	• Lokalny dla hosta: https://localhost:8443
