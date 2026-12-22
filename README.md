@@ -33,12 +33,14 @@
    cd Z.CH.P.T
 
 2. Zainstaluj wymaganą bibliotekę SSL:bash
-pip install cryptography
 
-3. Zmień domyślne hasło w pliku serwer.py:
+	```bash
+	pip install cryptography
+
+4. Zmień domyślne hasło w pliku serwer.py:
 Znajdź linijkę const HASLO_DOSTEPU = "1234"; i ustaw własny kod dostępu.
 
-4. Uruchom serwer:
+5. Uruchom serwer:
 	```bash
 	python serwer.py
 
