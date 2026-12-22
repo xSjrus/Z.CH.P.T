@@ -51,3 +51,51 @@ W konsoli pojawią się dwa adresy:
 5. Połącz urządzenia:
 	• Na Hoście otwórz https://localhost:8443 i wybierz Uruchom jako PANEL (Host).
 	• Na Telefonach przy choince otwórz https://192.168.x.x:8443 (zaakceptuj lokalny certyfikat: Zaawansowane > Kontynuuj), wybierz numer stanowiska i kliknij Uruchom jako KAMERĘ.
+
+
+
+🇬🇧 English Version
+
+Z.CH.P.T. is a multi-camera Christmas tree monitoring system running entirely over your local Wi-Fi network (with zero external servers or cloud dependencies). It turns spare Android smartphones into wireless camera traps that catch anyone sneaking candy off the tree, play a voice alert, and instantly send evidence photos to the Command Panel.
+
+🚀 Key Features
+
+• Multi-Camera Support: Connect multiple phones at the same time (e.g., Camera 1 and Camera 2 placed in a cross-angle setup around the tree) to a single local host.
+• Real-Time Motion Detection: Browser-based frame difference analysis — no extra apps needed on the camera devices.
+• Voice Alert (TTS): After snapping a photo, the system waits 3 seconds and speaks a custom message via Text-to-Speech.
+• Password Lock Screen + Alarm Siren: Entering a wrong password or moving/picking up the phone (via accelerometer) triggers a loud siren (mutable only with the password), a flashing red screen, and captures photos using both front and rear cameras.
+• Dual Evidence Storage: Photos are automatically saved locally on the camera phone as well as inside the dowody_zchpt/ folder on the host machine.
+• Built-in Local HTTPS: Automatically generates a self-signed SSL certificate so mobile browsers allow camera access over the local network.
+
+🛠️ Requirements
+
+• Host Device (Windows/Linux/macOS PC or an Android smartphone running Pydroid 3 / Termux):
+	• Python 3.8+
+	• cryptography library
+• Camera Devices (1 or more smartphones/tablets with a camera):
+	• Any modern web browser (Chrome, Firefox) connected to the same local Wi-Fi network.
+
+📦 Installation & Setup
+
+1. Clone the repository:
+	```bash
+	git clone https://github.com/xSjrus/Z.CH.P.T.git
+	cd Z.CH.P.T
+
+3. Install the required SSL library
+	```bash
+	pip install cryptography
+
+5. Change the default password in serwer.py:
+Locate const HASLO_DOSTEPU = "1234"; and set your own passcode.
+
+6. Start the server
+	```bash
+	python serwer.py
+Two addresses will appear in the terminal:
+	• Local host URL: https://localhost:8443
+	• Local network URL for phones: https://192.168.x.x:8443
+
+7. Connect your devices:
+	• On the Host, open https://localhost:8443 and select Command Panel (Host).
+	• On the Camera phones, open https://192.168.x.x:8443 (accept the self-signed certificate warning via Advanced > Proceed), choose the camera station, and tap Start as CAMERA.
